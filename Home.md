@@ -12,35 +12,6 @@ The Pico is connected directly to the CA800 data bus and the control lines (D0..
 The Pico also has direct connection to A16. The default behavior is to load into Bank 0. 
 Can we pretend there's a block file system the way MicroPython seems to do and support programming over USB?
 
-### Pin Assignment
-GPIO 0 = Primary I2C bus Clock
-GPIO 1 = Primary I2C bus Data
-GPIO 2 = D0
-GPIO 3 = D1
-GPIO 4 = D2
-GPIO 5 = D3
-GPIO 6 = D4
-GPIO 7 = D5
-GPIO 8 = D6
-GPIO 9 = D7
-GPIO 10 = RESB
-GPIO 11 = PHI2
-GPIO 12 = RWB
-GPIO 13 = A16 (Bank Bit)
-GPIO 14 = RESERVED (A17 Bank Bit)
-GPIO 15 = A0 
-GPIO 16 = A1
-GPIO 17 = A2
-GPIO 18 = CS0
-GPIO 19 = CS1B
-GPIO 20
-GPIO 21
-GPIO 22
-[break for wifi pins]
-GPIO 26
-GPIO 27
-GPIO 28
-
 Options for 6 remaining pins:
 - A15, A14, IOREQ (could we do address decoding in time, definitely with enough state machines)
 - clock qualified RD/RW lines (would take multiple state machines? but definitely doable in time)
@@ -48,6 +19,7 @@ Options for 6 remaining pins:
 - do VPA/VPB make anything better?
 - with VPA/VPB (or even just with low PHI2) can we latch and output the bank bit?
 - and or is there a clock stretching answer here? which would mean there's PHI2O and CLKO...
+  - specifically, PHI2 for the processor clock and CLK for the system bus clock. PHI2 will be stretched during pico operations, but CLK will keep running
 
 ## During regular operations
 After startup, the Pico will provide the 4?8?MHz square wave PIO program in an unused state machine, the system clock. 
@@ -68,3 +40,6 @@ At least 3 registers...
 
 ## TODO:
 [ ] Price out DIP SRAMs that offer 256k, 512k, 1024k, 2048k bytes of storage. I thought the 128k was a 512k but it'll do for now).
+[ ] Finish todos on board design
+[ ] Write initial RAM bootstrap prototype 
+[ ] 

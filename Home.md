@@ -49,3 +49,4 @@ At least 3 registers...
 [ ] State Machine/PIO and DMA interactions
 [ ] How to draft busses correctly in EESchema and use labels
 [ ] Can I wire-OR the '139 RAMSEL outputs to RAM CE? do they need diodes? open collector? both?
+[ ] Can rust read a file that's drag and dropped in uf2 mode?

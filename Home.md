@@ -43,3 +43,9 @@ At least 3 registers...
 [ ] Finish todos on board design
 [ ] Write initial RAM bootstrap prototype 
 [ ] 
+
+## Learn:
+[ ] Frequency and Period
+[ ] State Machine/PIO and DMA interactions
+[ ] How to draft busses correctly in EESchema and use labels
+[ ] Can I wire-OR the '139 RAMSEL outputs to RAM CE? do they need diodes? open collector? both?
